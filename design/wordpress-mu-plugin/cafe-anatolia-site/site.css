@@ -1,0 +1,91 @@
+/* Café Anatolia site script styles: gallery lightbox, header shadow, active section link. */
+
+/* Lightbox */
+.ca-lightbox { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 56px 80px; background-color: rgba(16, 24, 21, 0.97); opacity: 0; transition: opacity 0.22s ease; }
+.ca-lightbox[hidden] { display: none; }
+.ca-lightbox.is-open { opacity: 1; }
+html.ca-lightbox-open { overflow: hidden; }
+
+.ca-lightbox__figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 100%; max-height: 100%; min-width: 0; }
+.ca-lightbox__stage { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+.ca-lightbox__img { display: block; width: auto; height: auto; max-width: min(1200px, 100%); max-height: calc(100vh - 170px); object-fit: contain; border-radius: 4px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.ca-lightbox.can-zoom .ca-lightbox__img { cursor: zoom-in; }
+/* Zoomed: the image at its real size inside a scrollable stage (drag, wheel or touch to move around). */
+.ca-lightbox.is-zoomed { padding: 0; }
+.ca-lightbox.is-zoomed .ca-lightbox__figure { width: 100%; height: 100%; }
+.ca-lightbox.is-zoomed .ca-lightbox__stage { display: block; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+.ca-lightbox.is-zoomed .ca-lightbox__img { max-width: none; max-height: none; margin: 0 auto; border-radius: 0; cursor: grab; }
+.ca-lightbox.is-zoomed .ca-lightbox__img:active { cursor: grabbing; }
+.ca-lightbox.is-zoomed .ca-lightbox__caption { display: none; }
+.ca-lightbox__zoom { top: 16px; right: 76px; }
+.ca-lightbox__btn[hidden] { display: none; }
+.ca-lightbox__caption { display: flex; align-items: baseline; gap: 12px; text-align: center; }
+.ca-lightbox__name { font-family: "Fraunces", Georgia, serif; font-size: 22px; line-height: 1.2; color: #F6F1E5; }
+.ca-lightbox__count { font-family: "Instrument Sans", sans-serif; font-size: 14px; color: #E9E1CF; }
+
+.ca-lightbox__btn { position: absolute; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0 0 3px; border: 1px solid rgba(246, 241, 229, 0.5); border-radius: 999px; background-color: rgba(22, 35, 31, 0.6); color: #F6F1E5; font-family: "Instrument Sans", sans-serif; font-size: 28px; line-height: 1; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+.ca-lightbox__btn:hover { background-color: #F6F1E5; color: #173D34; }
+.ca-lightbox__btn:focus-visible { outline: 2px solid #F6F1E5; outline-offset: 3px; }
+.ca-lightbox__close { top: 16px; right: 16px; }
+.ca-lightbox__prev { left: 16px; top: 50%; margin-top: -24px; }
+.ca-lightbox__next { right: 16px; top: 50%; margin-top: -24px; }
+
+@media (max-width: 767px) {
+	.ca-lightbox { padding: 64px 12px 88px; }
+	.ca-lightbox__img { max-height: calc(100vh - 200px); }
+	.ca-lightbox__name { font-size: 19px; }
+	.ca-lightbox__prev,
+	.ca-lightbox__next { top: auto; bottom: 20px; margin-top: 0; }
+	.ca-lightbox__prev { left: calc(50% - 60px); }
+	.ca-lightbox__next { right: calc(50% - 60px); }
+}
+
+/* Gallery tiles: a very small zoom on devices that can hover; focus ring on the tile link. */
+.elementor .g-tile:focus-visible { outline: 2px solid #E2B56A; outline-offset: 4px; border-radius: 6px; }
+@media (hover: hover) {
+	.elementor .g-tile .g-photo { transition: transform 300ms ease-out; }
+	.elementor .g-tile:hover .g-photo { transform: scale(1.03); }
+}
+
+/* Reviews: quiet columns separated by hairlines (stacked with a line above each on tablet/phone). */
+.elementor .review-card:first-child { padding-inline-start: 0; }
+.elementor .review-card:last-child { padding-inline-end: 0; }
+.elementor .review-card + .review-card { border-inline-start: 1px solid rgba(22, 35, 31, 0.14); }
+.elementor .text-link { transition: color 180ms ease; }
+.elementor .text-link:focus-visible { outline: 2px solid #A2442B; outline-offset: 3px; }
+@media (max-width: 1024px) {
+	.elementor .review-card { padding-inline: 0; }
+	.elementor .review-card + .review-card { border-inline-start: 0; border-block-start: 1px solid rgba(22, 35, 31, 0.14); margin-top: 32px; }
+	.elementor #reviews .review-card:first-child { padding-block-start: 0; }
+}
+
+/* Header shadow after scrolling */
+#masthead.site-header { transition: box-shadow 0.25s ease; }
+#masthead.site-header.is-scrolled { box-shadow: 0 8px 24px rgba(22, 35, 31, 0.08); }
+
+/* Entrance (site script, section 5): only blocks below the screen, only when motion is allowed. */
+html.js-reveal .elementor .reveal.is-pending { opacity: 0; transform: translateY(12px); }
+html.js-reveal .elementor .reveal.is-in { transition: opacity 450ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Buttons and links: one feedback speed, a visible focus ring, a clear disabled state. */
+.elementor .btn-primary, .elementor .btn-secondary, .elementor .btn-light, .elementor .btn-outline-light,
+.elementor .footer-link, .elementor .footer-small-link, .elementor .text-link-light {
+	transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 150ms ease;
+}
+.elementor .btn-primary:focus-visible, .elementor .btn-secondary:focus-visible,
+.elementor .footer-link:focus-visible, .elementor .footer-small-link:focus-visible { outline: 2px solid #173D34; outline-offset: 3px; }
+.elementor #contact .btn-primary:focus-visible, .elementor .btn-light:focus-visible, .elementor .btn-outline-light:focus-visible,
+.elementor .text-link-light:focus-visible { outline: 2px solid #E2B56A; outline-offset: 3px; }
+.elementor a[aria-disabled="true"][class*="btn-"], .elementor button[class*="btn-"]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+	.ca-lightbox,
+	.ca-lightbox__btn,
+	#masthead.site-header { transition: none; }
+	/* Preview switch: add ?motion to the address to see the motion anyway (html.ca-motion, see the site script). */
+	html:not(.ca-motion) .elementor .btn-primary, html:not(.ca-motion) .elementor .btn-secondary, html:not(.ca-motion) .elementor .btn-light,
+	html:not(.ca-motion) .elementor .btn-outline-light, html:not(.ca-motion) .elementor .g-tile .g-photo { transition: none; }
+}
+
+/* Motion preview (?motion): smooth anchor scrolling even when the device asks for reduced motion. */
+html.ca-motion { scroll-behavior: smooth; }

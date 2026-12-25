@@ -1,0 +1,90 @@
+/* Café Anatolia menu (rendered by the cafe-anatolia-menu plugin into #ca-menu-app on the Menu page).
+   Colours and fonts come from the site's design variables (mu-plugins/cafe-anatolia-site/design.css). */
+.cam {
+	--cam-ink: var(--ca-ink, #16231F);
+	--cam-forest: var(--ca-forest, #173D34);
+	--cam-terra: var(--ca-terra, #A2442B);
+	--cam-sage: var(--ca-sage, #4E5A53);
+	--cam-ivory: var(--ca-ivory, #F6F1E5);
+	--cam-line: rgba(22, 35, 31, 0.12);
+	--cam-line-strong: rgba(22, 35, 31, 0.3);
+	--cam-serif: var(--ca-serif, "Fraunces", Georgia, serif);
+	--cam-sans: var(--ca-sans, "Instrument Sans", sans-serif);
+	--cam-pw: 84px; /* one price column (fixed, so labels and prices share it at any font size): fits "10,50 €" and "€13.50" */
+	font-family: var(--cam-sans);
+	color: var(--cam-ink);
+	font-size: 17px;
+	line-height: 1.45;
+}
+.cam *, .cam *::before, .cam *::after { box-sizing: border-box; }
+.cam .screen-reader-text { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Turkish menu | Portuguese menu (shown by menu.js) */
+.cam-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 0 28px; padding: 4px; border: 1px solid var(--cam-line-strong); border-radius: 4px; background-color: rgba(233, 225, 207, 0.45); }
+.cam-tabs[hidden] { display: none; }
+.cam-tab { min-height: 48px; margin: 0; padding: 0 22px; border: 0; border-radius: 3px; box-shadow: none; background: transparent; color: var(--cam-forest); font: inherit; font-size: 17px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 180ms ease, color 180ms ease; }
+.cam-tab:hover { background-color: rgba(23, 61, 52, 0.08); color: var(--cam-forest); }
+.cam-tab[aria-selected="true"] { background-color: var(--cam-forest); color: var(--cam-ivory); }
+.cam-tab:focus-visible { outline: 2px solid var(--cam-terra); outline-offset: 2px; }
+
+/* One menu */
+.cam-menu { scroll-margin-top: calc(var(--ca-header, 76px) + 16px); transition: opacity 160ms ease; }
+.cam-menu.is-entering { opacity: 0; }
+.cam-menu + .cam-menu { margin-top: 72px; }           /* no JS: both menus, one after the other */
+.cam.is-tabbed .cam-menu + .cam-menu { margin-top: 0; }
+.cam-menu-title { margin: 0 0 20px; font-family: var(--cam-serif); font-weight: 400; font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem); line-height: 1.1; color: var(--cam-forest); }
+.cam.is-tabbed .cam-menu-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Category links: a plain row under the switch (not sticky) */
+.cam-catnav { display: flex; flex-wrap: wrap; gap: 0 4px; margin: 0 0 clamp(32px, 4vw, 48px); padding-bottom: 20px; border-bottom: 1px solid var(--cam-line); }
+.cam-catnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px 0 0; color: var(--cam-forest); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(162, 68, 43, 0.45); text-underline-offset: 5px; white-space: nowrap; transition: color 180ms ease, text-decoration-color 180ms ease; }
+.cam-catnav a:not(:last-child)::after { content: "·"; margin-left: 12px; color: var(--cam-line-strong); text-decoration: none; display: inline-block; }
+.cam-catnav a:hover { color: var(--cam-terra); text-decoration-color: var(--cam-terra); }
+.cam-catnav a:focus-visible { outline: 2px solid var(--cam-terra); outline-offset: 2px; border-radius: 2px; }
+
+/* Categories in two balanced columns on desktop */
+.cam-cats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(40px, 5vw, 80px); align-items: start; }
+.cam-col { display: flex; flex-direction: column; gap: 52px; min-width: 0; }
+.cam-col:empty { display: none; }
+.cam-cat { scroll-margin-top: calc(var(--ca-header, 76px) + 16px); }
+.cam-cat-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--cam-line-strong); }
+.cam-cat-title { margin: 0; font-family: var(--cam-serif); font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; color: var(--cam-forest); }
+.cam-cols { display: grid; grid-template-columns: repeat(2, var(--cam-pw)); gap: 16px; flex: none; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cam-sage); text-align: right; }
+
+.cam-items { margin: 0; padding: 0; list-style: none; }
+.cam-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--cam-line); }
+.cam-name { min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.cam-note { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--cam-sage); }
+.cam-prices { display: grid; grid-template-columns: repeat(2, var(--cam-pw)); gap: 16px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--cam-forest); text-align: right; white-space: nowrap; }
+.cam-prices-single { grid-template-columns: auto; }
+.cam-prices-inline { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 4px; font-size: 15px; }
+.cam-sep { color: var(--cam-sage); }
+
+/* Poster: enlarge or download */
+.cam-poster { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--cam-line); }
+.cam-poster-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--cam-forest); border-radius: 3px; background: transparent; color: var(--cam-forest); font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color 180ms ease, color 180ms ease; }
+.cam-poster-link:hover { background-color: var(--cam-forest); color: var(--cam-ivory); }
+.cam-download { display: inline-flex; align-items: center; min-height: 44px; color: var(--cam-forest); font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(162, 68, 43, 0.6); text-underline-offset: 4px; transition: color 180ms ease; }
+.cam-download:hover { color: var(--cam-terra); }
+.cam-download:focus-visible, .cam-poster-link:focus-visible { outline: 2px solid var(--cam-terra); outline-offset: 2px; }
+
+@media (max-width: 1024px) {
+	.cam-cats { grid-template-columns: minmax(0, 1fr); }
+	.cam-col + .cam-col { margin-top: 52px; }
+}
+@media (max-width: 767px) {
+	.cam { --cam-pw: 72px; font-size: 16px; }
+	.cam-tabs { display: flex; width: 100%; }
+	.cam-tab { flex: 1 1 0; padding: 0 12px; font-size: 16px; }
+	/* Category links scroll sideways on phones instead of wrapping into many rows */
+	.cam-catnav { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--ca-pad, 20px)); padding-inline: var(--ca-pad, 20px); scrollbar-width: thin; }
+	.cam-prices, .cam-cols { gap: 10px; }
+	.cam-col { gap: 44px; }
+	.cam-col + .cam-col { margin-top: 44px; }
+	.cam-poster { margin-top: 40px; }
+	.cam-poster-link { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	html:not(.ca-motion) .cam-menu, html:not(.ca-motion) .cam-tab, html:not(.ca-motion) .cam-catnav a, html:not(.ca-motion) .cam-poster-link { transition: none; }
+	html:not(.ca-motion) .cam-menu.is-entering { opacity: 1; }
+}

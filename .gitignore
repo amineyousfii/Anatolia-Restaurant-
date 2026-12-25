@@ -1,0 +1,39 @@
+# This repository is public. Git publishes only the paths allowed below.
+# Everything else in this folder stays on this PC.
+
+# 1. Ignore everything at the top level...
+/*
+
+# 2. ...then allow these:
+!/.gitignore
+!/README.md
+!/site-report.md
+!/docs/
+!/design/
+!/photos/
+
+# 3. Kept on this PC only, inside the allowed folders:
+#    page-data restore points made before page rebuilds
+/design/backup/
+/design/build/backup/
+#    photos before colour grading (duplicates of the original kit)
+/photos/originals-before-grade/
+#    old Additional CSS from 29 Nov 2026, replaced by design.css in the site script
+/design/wordpress-additional-css.css
+
+# 4. Safety net: never publish these, wherever they appear
+*.sql
+*.sql.gz
+*.zip
+*.log
+*.bak
+.env
+.env.*
+wp-config.php
+*.key
+*.pem
+.cabkey
+node_modules/
+Thumbs.db
+desktop.ini
+.DS_Store

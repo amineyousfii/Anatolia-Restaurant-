@@ -1,0 +1,166 @@
+/* Café Anatolia booking app. Uses the site's Elementor variables (colours and fonts). */
+
+.cab { --cab-ivory: var(--color-ivory, #F6F1E5); --cab-stone: var(--color-stone, #E9E1CF); --cab-forest: var(--color-forest, #173D34); --cab-ink: var(--color-ink, #16231F); --cab-terra: var(--color-terracotta, #A2442B); --cab-sage: var(--color-sage, #4E5A53); --cab-line: rgba(22, 35, 31, 0.14);
+	font-family: var(--font-body, "Instrument Sans"), sans-serif; color: var(--cab-ink); font-size: 16px; line-height: 1.5; display: flex; flex-direction: column; gap: 22px; }
+.cab *, .cab *::before, .cab *::after { box-sizing: border-box; }
+.cab p { margin: 0; }
+.cab-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cab-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.cab-test { padding: 10px 14px; border: 1px dashed var(--cab-terra); border-radius: 4px; background: rgba(162, 68, 43, 0.07); color: #7d3320; font-size: 14px; font-weight: 600; }
+.cab-notice { padding: 12px 14px; border-left: 3px solid var(--cab-terra); background: rgba(162, 68, 43, 0.07); color: var(--cab-ink); font-size: 15px; }
+.cab-notice:focus { outline: 2px solid var(--cab-terra); outline-offset: 2px; }
+.cab-loading, .cab-empty { color: var(--cab-sage); font-size: 15px; }
+.cab-empty { color: var(--cab-ink); }
+
+/* Steps */
+.cab-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; counter-reset: none; }
+.cab-step { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--cab-line); border-radius: 999px; font-size: 14px; color: var(--cab-sage); }
+.cab-step-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--cab-stone); color: var(--cab-ink); font-weight: 600; font-size: 13px; }
+.cab-step.is-current { border-color: var(--cab-forest); color: var(--cab-ink); font-weight: 600; }
+.cab-step.is-current .cab-step-num { background: var(--cab-forest); color: var(--cab-ivory); }
+.cab-step.is-done .cab-step-num { background: var(--cab-sage); color: var(--cab-ivory); }
+
+/* Fields */
+.cab-step1, .cab-form, .cab-step3 { display: flex; flex-direction: column; gap: 22px; }
+.cab-field { display: flex; flex-direction: column; gap: 8px; }
+.cab-label { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; color: var(--cab-ink); }
+.cab-hint { font-size: 14px; color: var(--cab-sage); }
+.cab-hint a, .cab a.cab-inline { color: var(--cab-forest); text-decoration: underline; text-underline-offset: 3px; }
+.cab-error { font-size: 14px; font-weight: 600; color: #8a2424; min-height: 0; }
+.cab-error:empty { display: none; }
+.cab-input { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid rgba(22, 35, 31, 0.3); border-radius: 4px; background: #fff; color: var(--cab-ink); font: inherit; font-size: 16px; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+textarea.cab-input { min-height: 96px; resize: vertical; }
+.cab-input:focus { outline: none; border-color: var(--cab-forest); box-shadow: 0 0 0 3px rgba(23, 61, 52, 0.18); }
+.cab-input[aria-invalid="true"] { border-color: #8a2424; box-shadow: 0 0 0 1px #8a2424; }
+.cab-input::placeholder { color: #7b847f; }
+
+/* Party stepper */
+.cab-stepper { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border: 1px solid var(--cab-line); border-radius: 999px; background: #fff; width: fit-content; }
+.cab-stepper-btn { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cab-stone); color: var(--cab-forest); font-size: 22px; line-height: 1; cursor: pointer; transition: background-color 0.15s ease, transform 0.1s ease; }
+.cab-stepper-btn:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--cab-forest); color: var(--cab-ivory); }
+.cab-stepper-btn:active:not(:disabled):not([aria-disabled="true"]) { transform: scale(0.95); }
+.cab-stepper-btn:disabled, .cab-stepper-btn[aria-disabled="true"] { opacity: 0.35; cursor: not-allowed; }
+.cab-stepper-value { min-width: 96px; text-align: center; font-weight: 600; }
+
+/* Calendar */
+.cab-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cab-cal-title { margin: 0; font-family: var(--ca-serif, "Fraunces", Georgia, serif); font-weight: 400; font-size: 22px; line-height: 1.2; color: var(--cab-forest); }
+.cab-cal-nav { width: 44px; height: 44px; border: 1px solid var(--cab-line); border-radius: 50%; background: #fff; color: var(--cab-forest); font-size: 24px; line-height: 1; cursor: pointer; transition: background-color 0.15s ease; }
+.cab-cal-nav:hover:not(:disabled) { background: var(--cab-stone); }
+.cab-cal-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.cab-cal { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; margin: 0 -4px; transition: opacity 0.2s ease; }
+.cab-cal.is-entering { opacity: 0; }
+.cab-cal.is-loading { opacity: 0.55; }
+.cab-cal, .cab-cal thead, .cab-cal tbody, .cab-cal tr, .cab-cal th, .cab-cal td { border: 0; background: transparent; }
+.cab-cal { margin-bottom: 0; }
+.cab-cal th { padding: 4px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cab-sage); text-align: center; }
+.cab-cal td { padding: 0; text-align: center; }
+.cab-day { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 52px; aspect-ratio: 1 / 1; min-height: 40px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--cab-ink); font: inherit; font-size: 15px; cursor: default; }
+.cab-day.is-available { border-color: rgba(23, 61, 52, 0.35); background: #fff; color: var(--cab-forest); font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.cab-day.is-available::after { content: ""; position: absolute; bottom: 6px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--cab-terra); }
+.cab-day.is-available:hover { background: var(--cab-stone); }
+.cab-day.is-full span, .cab-day.is-closed span, .cab-day.is-past span, .cab-day.is-out_of_window span, .cab-day.is-too_soon span, .cab-day.is-party span { text-decoration: line-through; text-decoration-color: rgba(22, 35, 31, 0.45); }
+.cab-day.is-full, .cab-day.is-closed, .cab-day.is-past, .cab-day.is-out_of_window, .cab-day.is-too_soon, .cab-day.is-party, .cab-day.is-loading { color: rgba(22, 35, 31, 0.42); }
+.cab-day:not([aria-disabled="true"]) { cursor: pointer; }
+.cab-day.is-today { box-shadow: inset 0 0 0 2px var(--cab-terra); }
+.cab-day.is-selected { background: var(--cab-forest); border-color: var(--cab-forest); color: var(--cab-ivory); }
+.cab-day.is-selected::after { background: var(--cab-ivory); }
+.cab-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--cab-sage); }
+.cab-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.cab-legend-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(23, 61, 52, 0.35); background: #fff; position: relative; }
+.cab-legend-swatch.is-available::after { content: ""; position: absolute; bottom: 2px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--cab-terra); }
+.cab-legend-swatch.is-none { border-color: transparent; background: linear-gradient(to top right, transparent 46%, rgba(22, 35, 31, 0.45) 48%, rgba(22, 35, 31, 0.45) 52%, transparent 54%); }
+
+/* Time slots */
+.cab-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.cab-slot, .cab-chip { min-height: 44px; padding: 8px 12px; border: 1px solid rgba(23, 61, 52, 0.35); border-radius: 4px; background: #fff; color: var(--cab-forest); font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease; }
+.cab-slot:hover, .cab-chip:hover { background: var(--cab-stone); }
+.cab-slot:active, .cab-chip:active { transform: scale(0.97); }
+.cab-slot.is-selected { background: var(--cab-forest); border-color: var(--cab-forest); color: var(--cab-ivory); }
+.cab-slot.is-selected::before { content: "✓ "; }
+.cab-nearby { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cab-nearby .cab-hint { width: 100%; }
+.cab-chip { font-weight: 500; }
+
+/* Buttons */
+.cab-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.cab-actions .cab-error { width: 100%; }
+.cab-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 1px solid transparent; border-radius: 3px; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease; }
+.cab-btn:active:not(:disabled) { transform: scale(0.98); }
+.cab-btn:disabled { opacity: 0.6; cursor: progress; }
+.cab-btn-primary { background: var(--cab-terra); color: var(--cab-ivory); }
+.cab-btn-primary:hover:not(:disabled) { background: #8C3A23; color: var(--cab-ivory); }
+.cab-btn-outline { border-color: var(--cab-forest); background: transparent; color: var(--cab-forest); }
+.cab-btn-outline:hover { background: var(--cab-forest); color: var(--cab-ivory); }
+.cab-btn-ghost { border-color: transparent; background: transparent; color: var(--cab-forest); text-decoration: underline; text-underline-offset: 4px; padding: 0 8px; }
+.cab-link { padding: 4px 0; border: 0; background: none; color: var(--cab-forest); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; align-self: flex-start; }
+.cab-submit[aria-busy="true"] { cursor: progress; }
+
+.cab button:focus-visible, .cab a:focus-visible, .cab-order-links a:focus-visible { outline: 2px solid var(--cab-terra); outline-offset: 2px; }
+.cab-day:focus-visible { outline: 3px solid var(--cab-terra); outline-offset: 1px; z-index: 1; }
+
+/* Summary and result */
+.cab-h, .cab-result-title { margin: 0; font-family: var(--ca-serif, "Fraunces", Georgia, serif); font-weight: 400; font-size: 24px; line-height: 1.15; color: var(--cab-forest); }
+.cab-h:focus, .cab-result-title:focus { outline: none; }
+.cab-summary { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--cab-line); }
+.cab-sum-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--cab-line); }
+.cab-sum-row dt { font-size: 14px; font-weight: 600; color: var(--cab-sage); }
+.cab-sum-row dd { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; overflow-wrap: anywhere; }
+.cab-ref { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 17px; letter-spacing: 0.04em; }
+.cab-result { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--cab-line); border-radius: 6px; background: #fff; transition: opacity 0.35s ease, transform 0.35s ease; }
+.cab-result.is-entering { opacity: 0; transform: translateY(8px); }
+.cab-result.is-confirmed { border-top: 4px solid var(--cab-forest); }
+.cab-result.is-pending { border-top: 4px solid var(--cab-terra); }
+.cab-result.is-cancelled { border-top: 4px solid var(--cab-sage); }
+.cab-confirm { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--cab-line); border-radius: 4px; background: var(--cab-ivory); }
+.cab-confirm[hidden] { display: none; }
+
+/* Closed state */
+.cab-closed { gap: 12px; padding: 24px; border: 1px solid var(--cab-line); border-radius: 6px; background: #fff; align-items: flex-start; }
+.cab-closed-title { font-family: var(--ca-serif, "Fraunces", Georgia, serif); font-size: 22px; line-height: 1.2; color: var(--cab-forest); }
+
+/* Order online | Reserve a Table switch (added by booking.js; without it both panels show) */
+/* The switch sits between the section heading and the panels (a flex column with a 56px / 36px gap): pull the panel up to 24px below it. */
+/* The booking area is one centred block (heading, switch, panel), so no empty column sits beside the 760px panel. */
+#booking .split-head { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 760px; margin-inline: auto; text-align: center; }
+#booking .split-head > * { text-align: center; }
+.cab-switch { display: flex; justify-content: center; gap: 32px; width: 100%; max-width: 760px; margin: 0 auto -32px; border-bottom: 1px solid rgba(22, 35, 31, 0.12); font-family: var(--font-body, "Instrument Sans"), sans-serif; scroll-margin-top: 24px; }
+.cab-switch-tab { min-height: 48px; margin: 0 0 -1px; padding: 0 0 12px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none; background: none; color: var(--color-sage, #4E5A53); font: inherit; font-size: 18px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: color 180ms ease, border-color 180ms ease; }
+.cab-switch-tab:hover { color: var(--color-forest, #173D34); }
+.cab-switch-tab[aria-selected="true"] { color: var(--color-forest, #173D34); border-bottom-color: var(--color-terracotta, #A2442B); }
+.cab-switch-tab:focus-visible { outline: 2px solid var(--color-terracotta, #A2442B); outline-offset: 4px; border-radius: 2px; }
+.elementor .booking-panels.is-tabbed { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin-inline: auto; }
+/* The tabs already name each panel: hide the small label that repeats them (it stays when there is no switch). */
+.elementor .booking-panels.is-tabbed .booking-kicker { display: none; }
+.elementor .booking-panels.is-tabbed > [hidden] { display: none !important; }
+.elementor .booking-panels.is-tabbed > [role="tabpanel"]:not(.is-in) { transition: opacity 200ms ease; }
+.elementor .booking-panels.is-tabbed > .cab-entering, .cab.cab-entering { opacity: 0; }
+.cab { transition: opacity 200ms ease; }
+@media (max-width: 767px) {
+	.cab-switch { gap: 24px; margin-bottom: -16px; }
+	.cab-switch-tab { font-size: 17px; }
+	/* Order panel buttons: one full-width button per line on phones. */
+	.elementor #order .booking-actions > a { flex: 1 1 100%; }
+}
+
+/* Ordering links (the mount stays out of the layout until a link is configured) */
+#ca-order-links:empty, #ca-order-links:not(:has(*)) { display: none; }
+#booking, #order, #reserve { scroll-margin-top: 24px; }
+.cab-order-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cab-order-links .cab-btn { min-height: 48px; padding: 0 20px; font-family: var(--font-body, "Instrument Sans"), sans-serif; }
+
+@media (max-width: 767px) {
+	.cab { gap: 18px; }
+	.cab-sum-row { grid-template-columns: 1fr; gap: 2px; }
+	.cab-cal { border-spacing: 2px; margin: 0 -2px; }
+	.cab-day { border-radius: 4px; font-size: 14px; }
+	.cab-cal-title { font-size: 19px; text-align: center; }
+	.cab-actions .cab-btn-primary { flex: 1 1 auto; }
+	.cab-result { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cab *, .cab-cal, .cab-result { transition: none !important; }
+	.cab-result.is-entering, .cab-cal.is-entering { opacity: 1; transform: none; }
+}

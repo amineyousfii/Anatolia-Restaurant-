@@ -1,0 +1,356 @@
+[
+  {
+    "name": "hero-food-spread",
+    "kind": "ai",
+    "src": "1774x887",
+    "files": [
+      {
+        "width": 800,
+        "height": 400,
+        "kb": 83
+      },
+      {
+        "width": 1200,
+        "height": 600,
+        "kb": 157
+      },
+      {
+        "width": 1774,
+        "height": 887,
+        "kb": 340
+      }
+    ]
+  },
+  {
+    "name": "iskender-kebab",
+    "kind": "ai",
+    "src": "1448x1086",
+    "files": [
+      {
+        "width": 640,
+        "height": 480,
+        "kb": 61
+      },
+      {
+        "width": 1000,
+        "height": 750,
+        "kb": 118
+      },
+      {
+        "width": 1448,
+        "height": 1086,
+        "kb": 225
+      }
+    ]
+  },
+  {
+    "name": "polvo-a-lagareiro",
+    "kind": "ai",
+    "src": "792x990",
+    "files": [
+      {
+        "width": 600,
+        "height": 750,
+        "kb": 67
+      },
+      {
+        "width": 792,
+        "height": 990,
+        "kb": 115
+      }
+    ]
+  },
+  {
+    "name": "bitoque-de-vaca",
+    "kind": "ai",
+    "src": "1672x941",
+    "files": [
+      {
+        "width": 640,
+        "height": 360,
+        "kb": 44
+      },
+      {
+        "width": 1000,
+        "height": 563,
+        "kb": 88
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "kb": 132
+      }
+    ]
+  },
+  {
+    "name": "doner-box",
+    "kind": "ai",
+    "src": "1448x1086",
+    "files": [
+      {
+        "width": 640,
+        "height": 480,
+        "kb": 46
+      },
+      {
+        "width": 1000,
+        "height": 750,
+        "kb": 90
+      },
+      {
+        "width": 1448,
+        "height": 1086,
+        "kb": 174
+      }
+    ]
+  },
+  {
+    "name": "durum-kebab",
+    "kind": "real",
+    "src": "1872x1248",
+    "files": [
+      {
+        "width": 640,
+        "height": 427,
+        "kb": 19
+      },
+      {
+        "width": 1000,
+        "height": 667,
+        "kb": 32
+      },
+      {
+        "width": 1600,
+        "height": 1067,
+        "kb": 57
+      }
+    ]
+  },
+  {
+    "name": "dourada-grelhada",
+    "kind": "real",
+    "src": "1872x1248",
+    "files": [
+      {
+        "width": 640,
+        "height": 427,
+        "kb": 26
+      },
+      {
+        "width": 1000,
+        "height": 667,
+        "kb": 47
+      },
+      {
+        "width": 1600,
+        "height": 1067,
+        "kb": 87
+      }
+    ]
+  },
+  {
+    "name": "salada-de-atum",
+    "kind": "real",
+    "src": "1872x1248",
+    "files": [
+      {
+        "width": 640,
+        "height": 427,
+        "kb": 25
+      },
+      {
+        "width": 1000,
+        "height": 667,
+        "kb": 43
+      },
+      {
+        "width": 1600,
+        "height": 1067,
+        "kb": 77
+      }
+    ]
+  },
+  {
+    "name": "salmao-grelhado",
+    "kind": "real",
+    "src": "960x768",
+    "files": [
+      {
+        "width": 640,
+        "height": 512,
+        "kb": 63
+      },
+      {
+        "width": 960,
+        "height": 768,
+        "kb": 106
+      }
+    ]
+  },
+  {
+    "name": "pasteis-de-bacalhau",
+    "kind": "ai",
+    "src": "1672x941",
+    "files": [
+      {
+        "width": 640,
+        "height": 360,
+        "kb": 45
+      },
+      {
+        "width": 1000,
+        "height": 563,
+        "kb": 97
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "kb": 154
+      }
+    ]
+  },
+  {
+    "name": "espetada-de-peru",
+    "kind": "ai",
+    "src": "1448x1086",
+    "files": [
+      {
+        "width": 640,
+        "height": 480,
+        "kb": 54
+      },
+      {
+        "width": 1000,
+        "height": 750,
+        "kb": 102
+      },
+      {
+        "width": 1448,
+        "height": 1086,
+        "kb": 182
+      }
+    ]
+  },
+  {
+    "name": "biryani-de-camarao",
+    "kind": "ai",
+    "src": "1672x941",
+    "files": [
+      {
+        "width": 640,
+        "height": 360,
+        "kb": 53
+      },
+      {
+        "width": 1000,
+        "height": 563,
+        "kb": 105
+      },
+      {
+        "width": 1400,
+        "height": 788,
+        "kb": 166
+      }
+    ]
+  },
+  {
+    "name": "chamucas-de-frango",
+    "kind": "ai",
+    "src": "1448x1086",
+    "files": [
+      {
+        "width": 640,
+        "height": 480,
+        "kb": 41
+      },
+      {
+        "width": 1000,
+        "height": 750,
+        "kb": 80
+      },
+      {
+        "width": 1448,
+        "height": 1086,
+        "kb": 151
+      }
+    ]
+  },
+  {
+    "name": "esparguete-com-camarao",
+    "kind": "ai",
+    "src": "1448x1086",
+    "files": [
+      {
+        "width": 640,
+        "height": 480,
+        "kb": 56
+      },
+      {
+        "width": 1000,
+        "height": 750,
+        "kb": 101
+      },
+      {
+        "width": 1448,
+        "height": 1086,
+        "kb": 177
+      }
+    ]
+  },
+  {
+    "name": "asas-de-frango",
+    "kind": "ai",
+    "src": "1448x1086",
+    "files": [
+      {
+        "width": 640,
+        "height": 480,
+        "kb": 53
+      },
+      {
+        "width": 1000,
+        "height": 750,
+        "kb": 106
+      },
+      {
+        "width": 1448,
+        "height": 1086,
+        "kb": 190
+      }
+    ]
+  },
+  {
+    "name": "sala-interior",
+    "kind": "real",
+    "src": "720x960",
+    "files": [
+      {
+        "width": 720,
+        "height": 960,
+        "kb": 90
+      }
+    ]
+  },
+  {
+    "name": "exterior-esplanada",
+    "kind": "ai",
+    "src": "1536x1024",
+    "files": [
+      {
+        "width": 800,
+        "height": 533,
+        "kb": 117
+      },
+      {
+        "width": 1200,
+        "height": 800,
+        "kb": 215
+      },
+      {
+        "width": 1536,
+        "height": 1024,
+        "kb": 364
+      }
+    ]
+  }
+]
