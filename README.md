@@ -10,7 +10,6 @@ The site is built with WordPress and Elementor. This repository holds its custom
   <img src="docs/screenshots/header-mobile.jpg" alt="Café Anatolia homepage header on a phone" width="300">
 </p>
 
-> **Status:** finished and tested on a local copy (Local by WP Engine). Not online yet: the move to Hostinger is described in [site-report.md](site-report.md).
 
 ---
 
@@ -104,16 +103,4 @@ The checks run against the local site (`http://caf-anatolia-restaurant.local`).
 | `node design/tests/fullshot.mjs <url> <width> <out.png>` | Full-page screenshot |
 | `wp eval-file design/tests/menu-test.php` | The menu plugin (runs inside WordPress with WP-CLI) |
 
-The Node scripts need Node.js 22 or newer and Google Chrome. They have no npm dependencies.
 
-## Going live
-
-[site-report.md](site-report.md) lists the plugins to keep, add and avoid on Hostinger, and gives a 15-step launch checklist: the site move, the `wp-config.php` line for Polylang, email sending for bookings, cache settings, and switching bookings to Live.
-
-## Photos
-
-Most food photos are AI-generated images of the café's dishes, approved by the owner. The interior photo and some dish photos are real photos of the café. The photos are made for this café's website and are not licensed for reuse.
-
-## License
-
-No open-source license has been chosen, so all rights are reserved.
